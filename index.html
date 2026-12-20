@@ -1,1 +1,229 @@
-index.html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio | Géomatique & Risques naturels</title>
+<style>
+:root {
+  --navy: #142b3a;
+  --blue: #246477;
+  --turquoise: #55b8ad;
+  --bg: #f4f6f5;
+  --text: #263640;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+}
+header {
+  background: var(--navy);
+  color: white;
+  padding: 75px 8% 65px;
+}
+header p { color: #b8d5d9; }
+nav {
+  background: #10232f;
+  padding: 14px 8%;
+  display: flex;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+nav a:hover { color: var(--turquoise); }
+.container {
+  max-width: 1050px;
+  margin: auto;
+  padding: 45px 22px;
+}
+h1 { font-size: clamp(30px, 5vw, 48px); line-height: 1.2; }
+h2 { color: var(--navy); margin-bottom: 25px; }
+h3 { color: var(--navy); }
+.tag {
+  display: inline-block;
+  background: #e0efed;
+  color: #246477;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  margin: 3px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 22px;
+}
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 23px;
+  box-shadow: 0 3px 15px #142b3a0c;
+}
+.card p { font-size: 14px; }
+.button {
+  display: inline-block;
+  background: var(--blue);
+  color: white;
+  text-decoration: none;
+  padding: 9px 16px;
+  border-radius: 6px;
+  font-size: 13px;
+  margin-top: 10px;
+}
+.button:hover { background: var(--navy); }
+.placeholder {
+  background: #e8eeee;
+  border-radius: 8px;
+  padding: 35px 10px;
+  text-align: center;
+  color: #567078;
+  font-size: 13px;
+}
+footer {
+  background: var(--navy);
+  color: #c3d4d8;
+  text-align: center;
+  padding: 25px;
+  font-size: 13px;
+}
+section { scroll-margin-top: 20px; }
+</style>
+</head>
+<body>
+
+<header>
+  <p>PORTFOLIO PROFESSIONNEL</p>
+  <h1>Géomatique &<br>Gestion des risques naturels</h1>
+  <p>Cartographie · Analyse spatiale · Prévention des risques</p>
+</header>
+
+<nav>
+  <a href="#accueil">Accueil</a>
+  <a href="#travaux">Réalisations</a>
+  <a href="#competences">Compétences</a>
+  <a href="#apropos">À propos</a>
+</nav>
+
+<main>
+<section id="accueil" class="container">
+  <h2>Bienvenue sur mon portfolio</h2>
+  <p>
+    Étudiant en Master Gestion des Risques Climatiques et
+    Catastrophes Naturelles, je m'intéresse à l'analyse
+    spatiale, à la cartographie et à la compréhension
+    des phénomènes naturels et de leurs conséquences
+    sur les territoires.
+  </p>
+  <p>
+    Ce portfolio rassemble une sélection de travaux
+    universitaires, de productions cartographiques et
+    de projets réalisés dans le domaine des SIG.
+  </p>
+</section>
+
+<section id="travaux" class="container">
+  <h2>Travaux et réalisations</h2>
+  <div class="grid">
+
+    <article class="card">
+      <span class="tag">Mémoire de recherche</span>
+      <h3>Risque volcanique à Tanna – Vanuatu</h3>
+      <p>
+        Analyse des capacités de réponse et de la
+        perception du danger face à l'aléa volcanique
+        permanent du volcan Yasur.
+      </p>
+      <a class="button" href="documents/memoire.pdf">
+        Consulter le mémoire
+      </a>
+    </article>
+
+    <article class="card">
+      <span class="tag">Cartographie SIG</span>
+      <h3>Cartographies thématiques</h3>
+      <p>
+        Sélection de cartes réalisées sous QGIS :
+        analyse spatiale, risques naturels et
+        représentation des territoires.
+      </p>
+      <a class="button" href="#cartes">
+        Voir les cartes
+      </a>
+    </article>
+
+    <article class="card">
+      <span class="tag">Projet SIG</span>
+      <h3>Projets et analyses spatiales</h3>
+      <p>
+        Travaux universitaires et projets techniques
+        mobilisant les outils de géomatique et
+        l'analyse des risques.
+      </p>
+      <a class="button" href="#apropos">
+        En savoir plus
+      </a>
+    </article>
+
+  </div>
+</section>
+
+<section id="cartes" class="container">
+  <h2>Sélection cartographique</h2>
+  <p>Quelques exemples de productions cartographiques.</p>
+  <div class="grid">
+    <div class="card">
+      <div class="placeholder">Emplacement de la carte 01</div>
+      <h3>Carte thématique 01</h3>
+      <p>Description de la carte et de sa méthodologie.</p>
+    </div>
+    <div class="card">
+      <div class="placeholder">Emplacement de la carte 02</div>
+      <h3>Carte thématique 02</h3>
+      <p>Description de la carte et de sa méthodologie.</p>
+    </div>
+    <div class="card">
+      <div class="placeholder">Emplacement de la carte 03</div>
+      <h3>Carte thématique 03</h3>
+      <p>Description de la carte et de sa méthodologie.</p>
+    </div>
+  </div>
+</section>
+
+<section id="competences" class="container">
+  <h2>Compétences techniques</h2>
+  <div class="card">
+    <span class="tag">QGIS</span>
+    <span class="tag">GRASS GIS</span>
+    <span class="tag">PostgreSQL / PostGIS</span>
+    <span class="tag">Analyse spatiale</span>
+    <span class="tag">Cartographie</span>
+    <span class="tag">Télédétection</span>
+    <span class="tag">HTML</span>
+  </div>
+</section>
+
+<section id="apropos" class="container">
+  <h2>À propos</h2>
+  <p>
+    Ce portfolio a pour objectif de présenter
+    différentes réalisations universitaires et
+    techniques dans le domaine de la géomatique
+    et de la gestion des risques naturels.
+  </p>
+</section>
+</main>
+
+<footer>
+  Portfolio professionnel · Géomatique & Risques naturels
+</footer>
+
+</body>
+</html>
