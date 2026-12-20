@@ -95,6 +95,15 @@ footer {
   font-size: 13px;
 }
 section { scroll-margin-top: 20px; }
+.map-image {
+  width: 100%;
+  height: 260px;
+  object-fit: contain;
+  background: #ffffff;
+  border-radius: 10px;
+  display: block;
+  cursor: zoom-in;
+}
 </style>
 </head>
 <body>
@@ -176,24 +185,37 @@ section { scroll-margin-top: 20px; }
 <section id="cartes" class="container">
   <h2>Sélection cartographique</h2>
   <p>Quelques exemples de productions cartographiques.</p>
+
   <div class="grid">
+
+    <!-- CARTE 01 -->
     <div class="card">
-      <div class="project-image">
-    <img src="images/Evacuation_Route_OSM.png"
-         alt="Carte des itinéraires d'évacuation de Tanna">
-</div>
-      <p>Description de la carte et de sa méthodologie.</p>
+      <a href="images/La caldeira de Siwi et la résurgence du Bloc de Yenkahe, base du Yasur.png" target="_blank">
+        <img src="images/La caldeira de Siwi et la résurgence du Bloc de Yenkahe, base du Yasur.png"
+             alt="Cartographie d'un aléa sur son territoire"
+             class="map-image">
+      </a>
+      <h3>Cartographie d'un aléa sur son territoire</h3>
+      <p>
+        Cartographie des itinéraires d'évacuation autour du volcan Yasur,
+        réalisée sous QGIS à partir de données OpenStreetMap.
+      </p>
     </div>
+
+    <!-- CARTE 02 -->
     <div class="card">
-      <div class="placeholder">Emplacement de la carte 02</div>
+      <div class="placeholder">Carte à venir</div>
       <h3>Carte thématique 02</h3>
       <p>Description de la carte et de sa méthodologie.</p>
     </div>
+
+    <!-- CARTE 03 -->
     <div class="card">
-      <div class="placeholder">Emplacement de la carte 03</div>
+      <div class="placeholder">Carte à venir</div>
       <h3>Carte thématique 03</h3>
       <p>Description de la carte et de sa méthodologie.</p>
     </div>
+
   </div>
 </section>
 
