@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio | Géographe et cartographe en Gestion des Catastrophes & Risques naturels</title>
+<script>document.documentElement.classList.add('js');</script>
+<style>
+:root {
+  --navy: #142b3a;
+  --blue: #246477;
+  --turquoise: #55b8ad;
+  --bg: #f4f6f5;
+  --text: #263640;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+}
+a:focus-visible, .button:focus-visible { outline: 3px solid var(--turquoise); outline-offset: 3px; }
+
+/* Barre de progression de lecture */
+#progress {
+  position: fixed; top: 0; left: 0; width: 100%; height: 3px; z-index: 30;
+  background: var(--turquoise);
+  transform: scaleX(0); transform-origin: left;
+}
+
+header {
+  position: relative; overflow: hidden;
+  background: var(--navy);
+  color: white;
+  padding: 75px 8% 65px;
+}
+header p { color: #b8d5d9; }
+header > * { animation: rise .9s cubic-bezier(.2,.7,.2,1) backwards; }
+header > :nth-child(2) { animation-delay: .12s; }
+header > :nth-child(3) { animation-delay: .24s; }
+
+nav {
+  position: sticky; top: 0; z-index: 20;
+  background: #10232fee;
+  backdrop-filter: blur(8px);
+  padding: 14px 8%;
+  display: flex;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+nav a:hover { color: var(--turquoise); }
+
+/* Bandeau d'outils */
+.marquee {
+  background: white;
+  border-bottom: 1px solid #dfe8e7;
+  padding: 16px 0 14px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee-label { text-align: center; font-size: 13px; color: #567078; margin: 0 0 10px; }
+.marquee-track { display: flex; width: max-content; }
+.marquee-set {
+  display: flex; align-items: center; justify-content: space-around;
+  flex-shrink: 0; min-width: 100vw;
+  animation: scroll 45s linear infinite;
+  will-change: transform;
+}
+.logo {
+  display: flex; align-items: center; gap: 10px;
+  padding: 0 26px;
+  font-size: 15px; font-weight: bold; color: var(--navy);
+  white-space: nowrap;
+}
+.logo-img { height: 42px; width: auto; display: block; }
+
+.container {
+  max-width: 1050px;
+  margin: auto;
+  padding: 45px 22px;
+}
+h1 { font-size: clamp(30px, 5vw, 48px); line-height: 1.2; }
+h2 { color: var(--navy); margin-bottom: 25px; }
+h3 { color: var(--navy); }
+.tag {
+  display: inline-block;
+  background: #e0efed;
+  color: #246477;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  margin: 3px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 22px;
+}
+.grid-2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 23px;
+  box-shadow: 0 3px 15px #142b3a0c;
+}
+.card p { font-size: 14px; }
+.button {
+  display: inline-block;
+  background: var(--blue);
+  color: white;
+  text-decoration: none;
+  padding: 9px 16px;
+  border-radius: 6px;
+  font-size: 13px;
+  margin-top: 10px;
+}
+.button:hover { background: var(--navy); }
+.placeholder {
+  background: #e8eeee;
+  border-radius: 8px;
+  padding: 35px 10px;
+  text-align: center;
+  color: #567078;
+  font-size: 13px;
+}
+footer {
+  background: var(--navy);
+  color: #c3d4d8;
+  text-align: center;
+  padding: 25px;
+  font-size: 13px;
+}
+section { scroll-margin-top: 60px; }
+.map-image {
+  width: 100%;
+  height: 260px;
+  object-fit: contain;
+  background: #ffffff;
+  border-radius: 10px;
+  display: block;
+  cursor: zoom-in;
+}
+
+/* Photos (carte terrain + galerie) */
+.photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; border-radius: 10px; margin: 0 0 14px; }
+.ph-fill { aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; margin: 0 0 14px; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
+.shot { margin: 0; background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 3px 15px #142b3a0c; }
+.shot .photo, .shot .ph-fill { border-radius: 0; margin: 0; }
+.shot .photo { transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.shot:hover .photo { transform: scale(1.05); }
+.shot figcaption { padding: 11px 16px; font-size: 13px; color: #567078; position: relative; background: white; }
+
+/* Animations au défilement */
+@keyframes rise { from { opacity: 0; transform: translateY(26px); } }
+@keyframes scroll { to { transform: translateX(-100%); } }
+.js .reveal { opacity: 0; }
+.js .reveal.in {
+  opacity: 1;
+  animation: rise .8s cubic-bezier(.2,.7,.2,1) backwards;
+  animation-delay: calc(var(--i, 0) * 100ms);
+}
+/* Texte justifié */
+main p, figcaption { text-align: justify; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto; }
+
+/* Animations ludiques */
+header > :not(.topo) { position: relative; z-index: 1; }
+header > .topo { animation: none; position: absolute; right: 3%; top: 50%; width: min(460px, 70vw);
+  margin-top: calc(min(460px, 70vw) / -2); opacity: .4; pointer-events: none;
+  transform: translateY(calc(var(--sy, 0) * .25px)); }
+.topo ellipse { transform-box: fill-box; transform-origin: center; animation: spin 50s linear infinite; }
+.topo ellipse:nth-child(even) { animation-direction: reverse; animation-duration: 65s; }
+.topo ellipse:nth-child(3) { animation-duration: 80s; }
+.topo .ping { transform-box: fill-box; transform-origin: center; animation: ping 3.6s ease-out infinite; }
+.topo .p2 { animation-delay: 1.8s; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes ping { from { transform: scale(1); opacity: .9; } to { transform: scale(9); opacity: 0; } }
+@keyframes pop { from { opacity: 0; transform: scale(.9) translateY(24px); } }
+@keyframes bob { 50% { transform: translateY(-5px); } }
+
+nav a { position: relative; padding-bottom: 3px; }
+nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: var(--turquoise);
+  transform: scaleX(0); transform-origin: left; transition: transform .3s; }
+nav a:hover::after, nav a.active::after { transform: scaleX(1); }
+nav a.active { color: var(--turquoise); }
+
+h2::after { content: ""; display: block; height: 3px; width: 56px; margin-top: 8px; border-radius: 3px;
+  background: var(--turquoise); transition: width .8s .3s cubic-bezier(.2,.7,.2,1); }
+.js h2.reveal::after { width: 0; }
+.js h2.reveal.in::after { width: 56px; }
+
+.card { transition: transform .3s, box-shadow .3s; }
+.card:hover { transform: translateY(-6px); box-shadow: 0 14px 30px #142b3a1f; }
+.card .tag { transition: background .3s, color .3s; }
+.card:hover .tag { background: var(--turquoise); color: white; }
+.card > a:not(.button) { display: block; overflow: hidden; border-radius: 10px; }
+.map-image { transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.card:hover .map-image { transform: scale(1.05); }
+.button::after { content: "→"; display: inline-block; margin-left: 8px; transition: transform .25s; }
+.button:hover::after { transform: translateX(5px); }
+
+.logo-img { transition: transform .3s; }
+.logo:hover .logo-img { transform: scale(1.15); }
+
+.shot { transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .25s ease-out, box-shadow .3s; }
+.shot:hover { box-shadow: 0 14px 30px #142b3a1f; }
+.js .shot.reveal.in, .js .contact.reveal.in { animation-name: pop; }
+
+.contact { display: flex; align-items: center; gap: 18px; text-decoration: none; color: var(--navy); }
+.contact svg { flex: none; width: 52px; height: 52px; padding: 12px; border-radius: 50%; background: #e0efed; color: var(--blue);
+  transition: transform .4s, background .3s, color .3s; }
+.contact:hover svg { background: var(--blue); color: #fff; transform: rotate(-10deg) scale(1.12); }
+.contact strong { display: block; font-size: 17px; }
+.contact small { color: #567078; font-size: 14px; overflow-wrap: anywhere; }
+
+#top { position: fixed; right: 22px; bottom: 22px; z-index: 25; width: 46px; height: 46px; border-radius: 50%;
+  background: var(--turquoise); color: var(--navy); font-size: 22px; font-weight: bold; text-decoration: none;
+  display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 18px #142b3a33;
+  opacity: 0; transform: translateY(20px); pointer-events: none; transition: opacity .3s, transform .3s; }
+#top.show { opacity: 1; transform: none; pointer-events: auto; }
+#top.show:hover { animation: bob .6s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  header > *, .js .reveal.in { animation: none; }
+  .js .reveal { opacity: 1; }
+  .js h2.reveal::after { width: 56px; }
+  .marquee-set { animation: none; }
+  .marquee-set[aria-hidden] { display: none; }
+  .marquee-track { width: 100%; overflow-x: auto; }
+  .topo ellipse, .topo .ping { animation: none; }
+  .card, .shot, .shot .photo, .map-image { transition: none; }
+  .card:hover, .shot:hover .photo, .card:hover .map-image { transform: none; }
+}
+</style>
+</head>
+<body>
+
+<div id="progress" aria-hidden="true"></div>
+<a href="#accueil" id="top" aria-label="Revenir en haut">↑</a>
+
+<header>
+  <p>PORTFOLIO PROFESSIONNEL</p>
+  <h1>Géographe et cartographe<br>Gestion des Catastrophes & des Risques Naturels</h1>
+  <p>Cartographie · Analyse spatiale · Prévention des risques</p>
+  <svg class="topo" viewBox="0 0 400 400" aria-hidden="true">
+    <g fill="none" stroke="#55b8ad" stroke-width="1.5">
+      <ellipse cx="200" cy="200" rx="190" ry="130"/><ellipse cx="200" cy="200" rx="150" ry="100"/>
+      <ellipse cx="200" cy="200" rx="110" ry="72"/><ellipse cx="200" cy="200" rx="72" ry="44"/>
+      <ellipse cx="200" cy="200" rx="36" ry="20"/>
+    </g>
+    <circle class="ping" cx="200" cy="200" r="5" fill="#55b8ad"/>
+    <circle class="ping p2" cx="200" cy="200" r="5" fill="#55b8ad"/>
+  </svg>
+</header>
+
+<nav>
+  <a href="#accueil">Accueil</a>
+  <a href="#experiences">Expériences &amp; compétences</a>
+  <a href="#cartes">Cartographie</a>
+  <a href="#terrain">Photographies de terrain</a>
+  <a href="#contact">Me contacter</a>
+</nav>
+
+<!-- BANDEAU D'OUTILS : logos dans images/logo/ (logo_qgis.png, logo_arcgis.png, etc.) -->
+<div class="marquee" aria-label="Outils utilisés">
+  <p class="marquee-label">Les outils que j'utilise</p>
+  <div class="marquee-track"><div class="marquee-set">
+    <div class="logo"><img class="logo-img" src="images/logo/logo_qgis.png" alt="QGIS"></div>
+    <div class="logo"><img class="logo-img" src="images/logo/logo_arcgis.png" alt="ArcGIS"></div>
+    <div class="logo"><img class="logo-img" src="images/logo/logo_postgresql.png" alt="PostgreSQL"></div>
+    <div class="logo"><img class="logo-img" src="images/logo/logo_googlemaps.png" alt="Google Maps"></div>
+    <div class="logo"><img class="logo-img" src="images/logo/logo_windy.png" alt="Windy"></div>
+    <div class="logo"><img class="logo-img" style="height:32px" src="images/logo/logo_libreoffice.png" alt="LibreOffice"></div>
+    <div class="logo"><img class="logo-img" src="images/logo/logo_sphinx.png" alt="Sphinx"></div>
+    <div class="logo"><img class="logo-img" src="images/logo/logo_canva.png" alt="Canva"></div>
+    <div class="logo"><img class="logo-img" src="images/logo/logo_lightroom.png" alt="Adobe Lightroom"></div>
+  </div></div>
+</div>
+
+<main>
+<section id="accueil" class="container">
+  <h2 class="reveal">Bienvenue sur mon portfolio</h2>
+  <p class="reveal">
+    Étudiant en Master Gestion des Catastrophes et des Risques Naturels, je m'intéresse à l'analyse
+    spatiale, à la cartographie et à la compréhension
+    des phénomènes naturels et de leurs conséquences
+    sur les territoires.
+  </p>
+  <p class="reveal">
+    Ce portfolio rassemble une sélection de travaux
+    universitaires, de productions cartographiques et
+    de projets réalisés dans le domaine des SIG.
+  </p>
+</section>
+
+<section id="experiences" class="container">
+  <h2 class="reveal">Expériences et compétences</h2>
+  <div class="grid grid-2">
+    <article class="card reveal">
+      <span class="tag">Gestion de crise</span>
+      <h3>Réalisation d'un PICS pour la CC du Pays Viganais</h3>
+      <p>
+        Mise en place d'exercice de gestion de crise, cartographie du territoire, diagnostic des
+        vulnérabilités et de l'exposition des enjeux face à l'aléa inondation et feu de forêt.
+      </p>
+    </article>
+    <article class="card reveal">
+      <span class="tag">Géomorphologie</span>
+      <h3>Étude des aléas gravitaires</h3>
+      <p>
+        Croisement d'observations de terrain et d'intéprétations du contexte géomorphologique pour déterminer l'exposition d'un territoire aux glissements de terrain et aux chutes de blocs.
+      </p>
+    </article>
+    <article class="card reveal">
+      <span class="tag">Littoral</span>
+      <h3>Analyse fine du trait de côte du littoral Héraultais</h3>
+      <p>
+        Divers travaux aux approches pluridisciplinaires pour déterminer la trajectoire évolutive du
+        littoral Héraultais, au travers des ouvrages de protection côtiers, des sites sensibles (SEVESO)
+        et des enjeux touristiques.
+      </p>
+    </article>
+    <article class="card reveal">
+      <span class="tag">Mémoire de recherche</span>
+      <h3>Tanna et le risque volcanique</h3>
+      <p>
+        Analyse des capacités de réponse et de la perception du danger face à un aléa permanent
+      </p>
+      <a class="button" href="YRIARTE_2026_Adaptation_Yasur_Tanna_compressed.pdf">
+        Consulter le mémoire
+      </a>
+    </article>
+  </div>
+</section>
+
+<section id="cartes" class="container">
+  <h2 class="reveal">Sélection cartographique</h2>
+  <p class="reveal">Quelques exemples de productions cartographiques.</p>
+
+  <div class="grid">
+
+    <!-- CARTE 01 -->
+    <div class="card reveal">
+      <a href="images/La caldeira de Siwi et la résurgence du Bloc de Yenkahe, base du Yasur.png" target="_blank">
+        <img src="images/La caldeira de Siwi et la résurgence du Bloc de Yenkahe, base du Yasur.png"
+             alt="Cartographie d'un aléa sur son territoire"
+             class="map-image">
+      </a>
+      <h3>Aperçu 2D/3D d'un relief volcanique actif</h3>
+      <p>
+        Utilisation de MNT/Qgis2threejs pour analyser les hauteurs d'un massif et le contexte géomorphologique d'un territoire.
+      </p>
+    </div>
+
+    <!-- CARTE 02 -->
+     <div class="card reveal">
+      <a href="images/YRIARTE_GASPARD_VESUBIE.png" target="_blank">
+        <img src="images/YRIARTE_GASPARD_VESUBIE.png"
+             alt="YRIARTE_GASPARD_VESUBIE.png"
+             class="map-image">
+      </a>
+      <h3>Mise en carte de données SIG pour visualiser une catastrophe</h3>
+      <p>Utilisation de la cartographie soustractive à partir d'anciennes images satellitaires géoréférencées : Les impacts de la crue torrentielle de Saint-Martin-Vésubie.</p>
+    </div>
+
+    <!-- CARTE 03 -->
+   <div class="card reveal">
+      <a href="images/Gaspard_Yriarte_Désirade-Zone_Evacuation_Tsunami.png" target="_blank">
+        <img src="images/Gaspard_Yriarte_Désirade-Zone_Evacuation_Tsunami.png"
+             alt="Gaspard_Yriarte_Désirade-Zone_Evacuation_Tsunami.png"
+             class="map-image">
+      </a>
+      <h3>Zone d'évacuation en cas d'alerte tsunami</h3>
+      <p>Extraction d'isohypses et d'isobathes depuis un MNT pour déterminer la zone à évacuer en cas d'alerte tsunami. Basé sur la méthode EXPLOIT. </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- PHOTOGRAPHIES DE TERRAIN
+     Déposez vos photos dans images/terrain/ sous les noms terrain-01.jpg à terrain-06.jpg
+     (ou modifiez les noms ci-dessous). Chaque photo remplace automatiquement son cadre gris.
+     Pensez à adapter les légendes et le texte alternatif (alt). -->
+<section id="terrain" class="container">
+  <h2 class="reveal">Photographies de terrain</h2>
+  <p class="reveal">Quelques images prises au cours de mes missions.</p>
+
+  <div class="gallery">
+    <figure class="shot reveal">
+      <img class="photo" src="images/Alpes.jpg" alt="Photographie de terrain 1" loading="lazy" data-ph="Photo à ajouter : images/Alpes.jpg">
+      <figcaption>Le risque de crue torrentielle, Hautes-Alpes, 2026</figcaption>
+    </figure>
+    <figure class="shot reveal">
+      <img class="photo" src="images/Barrage_Vidourle.jpg" alt="Photographie de terrain 2" loading="lazy" data-ph="Photo à ajouter : images/Barrage_Vidourle.jpg">
+      <figcaption>Barrage de la Rouvière, Gard, 2025</figcaption>
+    </figure>
+    <figure class="shot reveal">
+      <img class="photo" src="images/Chateau_RsT.jpg" alt="Photographie de terrain 3" loading="lazy" data-ph="Photo à ajouter : images/Chateau_RsT.jpg">
+      <figcaption>Aléa gravitaire menaçant une habitation évacuée, Rivière-sur-Tarn, 2025</figcaption>
+    </figure>
+    <figure class="shot reveal">
+      <img class="photo" src="images/JNR_PicStLoup.jpg" alt="Photographie de terrain 4" loading="lazy" data-ph="Photo à ajouter : images/JNR_PicStLoup.jpg">
+      <figcaption>Sensibilisation aux risques naturels (Journée nationale de la Résilience), Saint-Clément-de-Rivière, 2025</figcaption>
+    </figure>
+    <figure class="shot reveal">
+      <img class="photo" src="images/Vanuatu_Questionnaire.jpg" alt="Photographie de terrain 5" loading="lazy" data-ph="Photo à ajouter : images/Vanuatu_Questionnaire.jpg">
+      <figcaption>Enquêtes et cartographie collaborative, Vanuatu, 2026</figcaption>
+    </figure>
+    <figure class="shot reveal">
+      <img class="photo" src="images/Yasur_Cratere.jpg" alt="Photographie de terrain 6" loading="lazy" data-ph="Photo à ajouter : images/Yasur_Cratere.jpg">
+      <figcaption>Cratère du volcan Yasur, Vanuatu, 2026</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="contact" class="container">
+  <h2 class="reveal">Me contacter</h2>
+  <p class="reveal">Une question, un projet, une opportunité ? Écrivez-moi ou retrouvez-moi sur LinkedIn.</p>
+  <div class="grid grid-2">
+    <a class="card contact reveal" href="mailto:gaspard.yriarte@gmail.com">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+      <span><strong>Gmail</strong><small>gaspard.yriarte@gmail.com</small></span>
+    </a>
+    <a class="card contact reveal" href="https://www.linkedin.com/in/gaspard-yriarte-a84ab2396/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.84-2 3.8-2 4.07 0 4.84 2.5 4.84 5.76V21h-4v-5.1c0-1.22-.02-2.78-1.8-2.78-1.8 0-2.07 1.32-2.07 2.69V21h-4V9.75Z"/></svg>
+      <span><strong>LinkedIn</strong><small>Gaspard Yriarte</small></span>
+    </a>
+  </div>
+</section>
+</main>
+
+<footer>
+  Portfolio professionnel · Cartographie & Risques naturels
+</footer>
+
+<script>
+(function () {
+  // Bandeau : on duplique les logos pour une boucle continue
+  var track = document.querySelector('.marquee-track');
+  if (track) {
+    var set = track.querySelector('.marquee-set');
+    var k = set.cloneNode(true);
+    k.setAttribute('aria-hidden', 'true');
+    track.appendChild(k);
+  }
+
+  // Image absente : cadre gris pour les photos, masquage pour les logos
+  function fix(img) {
+    if (img.dataset.ph) {
+      var d = document.createElement('div');
+      d.className = 'placeholder ph-fill';
+      d.textContent = img.dataset.ph;
+      img.replaceWith(d);
+    } else {
+      img.style.display = 'none';
+    }
+  }
+  document.querySelectorAll('img[data-ph], img.logo-img').forEach(function (img) {
+    if (img.complete && img.naturalWidth === 0 && !/\.svg$/i.test(img.src)) fix(img);
+    else img.addEventListener('error', function () { fix(img); });
+  });
+
+  // Apparition au défilement
+  var els = document.querySelectorAll('.reveal');
+  els.forEach(function (el) {
+    el.style.setProperty('--i', Array.prototype.indexOf.call(el.parentElement.children, el) % 3);
+  });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.15 });
+    els.forEach(function (el) { io.observe(el); });
+  } else {
+    els.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  // Barre de progression
+  var bar = document.getElementById('progress');
+  var head = document.querySelector('header'), topBtn = document.getElementById('top');
+  function update() {
+    var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+    bar.style.transform = 'scaleX(' + (max > 0 ? h.scrollTop / max : 0) + ')';
+    head.style.setProperty('--sy', Math.min(h.scrollTop, 600));
+    topBtn.classList.toggle('show', h.scrollTop > 600);
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+
+  // Menu : section active soulignée
+  var links = document.querySelectorAll('nav a');
+  if ('IntersectionObserver' in window) {
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id); });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('main section').forEach(function (sec) { spy.observe(sec); });
+  }
+
+  // Photos : léger effet 3D qui suit la souris
+  if (window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+    document.querySelectorAll('.shot').forEach(function (c) {
+      c.addEventListener('pointermove', function (e) {
+        var r = c.getBoundingClientRect();
+        c.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * 8 + 'deg');
+        c.style.setProperty('--rx', -((e.clientY - r.top) / r.height - .5) * 8 + 'deg');
+      });
+      c.addEventListener('pointerleave', function () {
+        c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg');
+      });
+    });
+  }
+})();
+</script>
+
+</body>
+</html>
